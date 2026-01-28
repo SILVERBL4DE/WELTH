@@ -1,6 +1,11 @@
 import HeroSection from "@/components/hero";
 import { Button } from "@/components/ui/button";
 import { statsData } from "@/data/landing";
+import { featuresData } from "@/data/landing";
+import {
+  Card,
+  CardContent,
+} from "@/components/ui/card"
 
 export default function Home() {
   return (
@@ -22,11 +27,21 @@ export default function Home() {
         </div>
       </section>
 
-      <section>
+      <section className="py-20">
         <div>
           <h2>Everything to manage your finances</h2>
           <div>
-            
+            {featuresData.map((feature, index) => {
+              return (
+                <Card key={index}>
+                  <CardContent>
+                    {feature.icon}
+                    <h3>{feature.title}</h3>
+                    <p>{feature.description}</p>
+                  </CardContent>
+                </Card>
+              );            
+            })}
           </div>
         </div>
       </section>
